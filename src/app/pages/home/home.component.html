@@ -1,0 +1,6 @@
+<main>
+  @for (post of posts(); track $index) {
+    @let user = getUser(posts()[$index].userId);
+    <app-post (outputCommentComponentFilho)="onCommentComponentPai($event)" (likePost)="onLikePost($event)" [user]="user" [post]="posts()[$index]"/>
+  }
+</main>

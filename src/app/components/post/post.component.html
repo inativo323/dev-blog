@@ -1,0 +1,18 @@
+<div class="post container">
+  <div class="post__header">
+    <img [src]="user()?.imageProfile" [alt]="user()?.userName">
+    <p>{{ user()?.userName }}</p>
+  </div>
+  <div class="post__content">
+    <img [src]="post().imageUrl" [alt]="post().description">
+    <p>{{ post().description }}</p>
+  </div>
+  <div class="post__footer">
+    <button class="like" (click)="onLike()">
+      <img src="https://icons.iconarchive.com/icons/icons8/ios7/128/Gaming-Hearts-icon.png">
+    </button>
+    <span>{{post().amountLikes}}</span>
+    <button (click)="onCommentComponentFilho()">Comment</button>
+  </div>
+  <div class="post__comments"></div>
+</div>
