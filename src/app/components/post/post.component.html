@@ -1,10 +1,13 @@
-<div class="post container">
+<div  class="post container">
   <div class="post__header">
     <img [src]="user()?.imageProfile" [alt]="user()?.userName">
-    <p>{{ user()?.userName }}</p>
+    <p>{{ user()?.userName | userNameUnderline}}</p>
   </div>
-  <div class="post__content">
-    <img [src]="post().imageUrl" [alt]="post().description">
+  <div class="post__content" appDoubleClickLike (like)="onLike()">
+    @if(isShowLike()) {
+      <img class="heart" src="https://icons.iconarchive.com/icons/icons8/ios7/128/Gaming-Hearts-icon.png">
+    }
+    <img class="image" [src]="post().imageUrl" [alt]="post().description">
     <p>{{ post().description }}</p>
   </div>
   <div class="post__footer">

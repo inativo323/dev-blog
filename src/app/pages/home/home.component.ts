@@ -1,7 +1,8 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { IPost, IUser } from './home.module';
 import { POSTS, USERS } from './home.constants';
 import { PostComponent } from '../../components/post/post.component';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-home',
@@ -9,11 +10,13 @@ import { PostComponent } from '../../components/post/post.component';
   styleUrl: './home.component.scss',
   imports: [PostComponent],
 })
-export class HomeComponent {
+export class HomeComponent implements OnInit{
 
-  protected readonly posts = signal<IPost[]>(POSTS);
+  private readonly route = inject(ActivatedRoute);
 
-  protected readonly users = signal<IUser[]>(USERS);
+  protected readonly posts = signal<IPost[]>([]);
+
+  protected readonly users = signal<IUser[]>([]);
 
   protected getUser(userId: number) {
     const user = this.users().find((user) => user.id === userId);
@@ -32,5 +35,17 @@ export class HomeComponent {
     console.log(info)
 
     alert(`${info.userName} comentou em uma foto`);
+  }
+
+  public ngOnInit(): void {
+
+    this.route.queryParams.subscribe((query) => {
+      this.users.set(USERS);
+
+      const postsFiltered = POSTS.filter((post) => post.userId == query?.['id']);
+
+      this.posts.set(query?.['id'] ? postsFiltered : POSTS);
+    })
+
   }
 }
