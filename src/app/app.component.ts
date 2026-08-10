@@ -9,4 +9,8 @@ import { HomeComponent } from './pages/home/home.component';
 })
 export class App {
   protected readonly title = signal('blog-dev');
+
+  protected changeTitle() {
+    this.title.set('Teste');
+  }
 }
